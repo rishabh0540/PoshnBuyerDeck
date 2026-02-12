@@ -46,6 +46,24 @@
             transform: translateY(0);
         }
 
+        .stagger-child {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .active .stagger-child {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .active .stagger-child:nth-child(1) { transition-delay: 0.1s; }
+        .active .stagger-child:nth-child(2) { transition-delay: 0.2s; }
+        .active .stagger-child:nth-child(3) { transition-delay: 0.3s; }
+        .active .stagger-child:nth-child(4) { transition-delay: 0.4s; }
+        .active .stagger-child:nth-child(5) { transition-delay: 0.5s; }
+        .active .stagger-child:nth-child(6) { transition-delay: 0.6s; }
+
         /* Slide Container */
         .slide-container {
             width: 95%;
@@ -99,7 +117,7 @@
         .centered-content { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
         .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; flex-grow: 1; }
 
-        /* Service Pillars Alignment */
+        /* Service Pillars & Moat Alignment */
         .tile-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; width: 100%; margin-top: 20px; align-items: stretch; }
         .tile { 
             background: var(--white); 
@@ -130,12 +148,12 @@
         .step-num { width: 70px; height: 70px; background: var(--white); border: 4px solid var(--accent-tan); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; font-size: 24px; font-weight: 700; font-family: var(--font-title); }
         .timeline-step h3 { height: 60px; display: flex; align-items: center; justify-content: center; margin: 0 0 10px; }
 
-        /* Compliance Box - Balanced Sizing */
+        /* Compliance Box - Balanced Sizing & Left Alignment for Laptop */
         .comp-container { 
             display: grid; 
             grid-template-columns: 1fr 1fr; 
             gap: 30px; 
-            align-items: stretch; /* Forces equal height */
+            align-items: stretch; 
             margin-top: 10px;
             width: 100%;
         }
@@ -148,6 +166,13 @@
             width: 100%;
             position: relative;
             box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            text-align: left;
+        }
+        .comp-box h3 {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: left;
         }
         .comp-list { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 10px; }
         .comp-item { 
@@ -193,7 +218,7 @@
         /* Mobile Adjustments (Strict Left Alignment) */
         @media (max-width: 768px) {
             body { padding: 0; gap: 0; }
-            .slide-container { width: 100%; border-radius: 0; min-height: unset; height: auto; padding: 80px 24px; margin-bottom: 0; border-bottom: 2px solid var(--accent-muted); text-align: left; }
+            .slide-container { width: 100%; border-radius: 0; min-height: unset; height: auto; padding: 80px 24px; margin-bottom: 0; border-bottom: 2px solid var(--accent-muted); text-align: left !important; }
             
             /* Slide 2 (About Us) bypass reveal in mobile view to prevent blank space */
             .slide-container:nth-of-type(2).reveal {
@@ -202,33 +227,43 @@
                 transition: none !important;
             }
 
-            h2.slide-title { font-size: clamp(34px, 10vw, 42px); margin-bottom: 40px; width: 100%; text-align: left; }
-            h3 { font-size: 19px; margin-bottom: 8px; height: auto !important; text-align: left; display: block; }
-            p { text-align: left; }
+            h2.slide-title { font-size: clamp(34px, 10vw, 42px); margin-bottom: 40px; width: 100%; text-align: left !important; }
+            
+            /* Specific Heading Override Fix for Mobile */
+            h3, .comp-box h3, .comp-container h3, .timeline-step h3 { 
+                font-size: 19px; 
+                margin-bottom: 8px; 
+                height: auto !important; 
+                text-align: left !important; 
+                display: block !important; 
+                width: 100% !important;
+                justify-content: flex-start !important;
+            }
+            
+            p { text-align: left !important; }
 
-            .centered-content { align-items: flex-start; text-align: left; }
-            .two-column, .comp-container { grid-template-columns: 1fr; text-align: left; }
+            .centered-content { align-items: flex-start; text-align: left !important; }
+            .two-column, .comp-container { grid-template-columns: 1fr; text-align: left !important; }
             .tile-grid { display: flex; flex-direction: column; gap: 15px; }
-            .tile { flex-direction: row; align-items: center; text-align: left; padding: 20px; gap: 20px; }
+            .tile { flex-direction: row; align-items: center; text-align: left !important; padding: 20px; gap: 20px; }
             .tile .icon-box { flex: 0 0 50px; margin: 0; height: auto; }
-            .tile h3 { display: block; height: auto; text-align: left; justify-content: flex-start; }
+            .tile h3 { display: block !important; height: auto !important; text-align: left !important; justify-content: flex-start; }
             
             .timeline-box { flex-direction: column; gap: 40px; align-items: flex-start; margin-top: 40px; }
             .timeline-line { width: 4px; height: 100%; left: 35px; top: 0; }
-            .timeline-step { width: 100%; display: flex; flex-direction: row; align-items: center; text-align: left; gap: 24px; }
-            .timeline-step h3 { height: auto; text-align: left; display: block; }
+            .timeline-step { width: 100%; display: flex; flex-direction: row; align-items: center; text-align: left !important; gap: 24px; }
             .step-num { margin: 0; flex-shrink: 0; width: 60px; height: 60px; font-size: 20px; }
             
             .commercial-grid { grid-template-columns: 1fr; gap: 20px; }
-            .tier-card { padding: 40px 24px; align-items: flex-start; text-align: left; }
-            .tier-card h3 { text-align: left; }
-            .feature-list { text-align: left; }
+            .tier-card { padding: 40px 24px; align-items: flex-start; text-align: left !important; }
+            .tier-card h3 { text-align: left !important; }
+            .feature-list { text-align: left !important; }
             .scaling-hero { text-align: left !important; display: flex; flex-direction: column; align-items: flex-start !important; }
 
-            .comp-box { padding: 30px 20px; margin-bottom: 20px; text-align: left; }
+            .comp-box { padding: 30px 20px; margin-bottom: 20px; text-align: left !important; }
             .slide-container::after { left: 24px; bottom: 24px; width: 80px; }
             
-            .stat-card { text-align: left; }
+            .stat-card { text-align: left !important; }
             .stats-grid { width: 100%; }
         }
 
@@ -262,19 +297,19 @@
                 <p>By digitizing the trade network, we enable seamless interactions between high-volume buyers and regional vendor networks.</p>
                 
                 <div class="stats-grid">
-                    <div class="stat-card">
+                    <div class="stat-card stagger-child">
                         <span class="stat-value">₹1150 Cr+</span>
                         <span class="stat-label">Annual Revenue</span>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card stagger-child">
                         <span class="stat-value">500+</span>
                         <span class="stat-label">Active Clients</span>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card stagger-child">
                         <span class="stat-value">$8M+</span>
                         <span class="stat-label">Equity Raised</span>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card stagger-child">
                         <span class="stat-value">Tech-Driven</span>
                         <span class="stat-label">Procurement Logic</span>
                     </div>
@@ -290,28 +325,28 @@
     <div class="slide-container reveal">
         <h2 class="slide-title">Core Service Pillars</h2>
         <div class="tile-grid">
-            <div class="tile">
+            <div class="tile stagger-child">
                 <div class="icon-box"><i class="fa-solid fa-users-gear"></i></div>
                 <div class="text-box">
                     <h3>Vendor Management</h3>
                     <p>Onboarding and relationship management for stable supply.</p>
                 </div>
             </div>
-            <div class="tile">
+            <div class="tile stagger-child">
                 <div class="icon-box"><i class="fa-solid fa-calculator"></i></div>
                 <div class="text-box">
                     <h3>Reconciliation</h3>
                     <p>Ensuring weight, quality, and billing accuracy at every step.</p>
                 </div>
             </div>
-            <div class="tile">
+            <div class="tile stagger-child">
                 <div class="icon-box"><i class="fa-solid fa-hand-holding-dollar"></i></div>
                 <div class="text-box">
                     <h3>Immediate Vendor Payments</h3>
                     <p>Ensuring immediate liquidity for vendors to maintain chain velocity.</p>
                 </div>
             </div>
-            <div class="tile">
+            <div class="tile stagger-child">
                 <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
                 <div class="text-box">
                     <h3>Compliances</h3>
@@ -335,19 +370,19 @@
         <p style="margin-top: -15px;">Seamless "Bill-to-Ship-to" Execution</p>
         <div class="timeline-box">
             <div class="timeline-line"></div>
-            <div class="timeline-step">
+            <div class="timeline-step stagger-child">
                 <div class="step-num">1</div>
                 <div><h3>Order Alignment</h3><p>Buyer confirms rate/qty with vendors; aligns with Poshn.</p></div>
             </div>
-            <div class="timeline-step">
+            <div class="timeline-step stagger-child">
                 <div class="step-num">2</div>
                 <div><h3>Billing Structure</h3><p>Vendor bills Poshn; Poshn counter-bills the Buyer.</p></div>
             </div>
-            <div class="timeline-step">
+            <div class="timeline-step stagger-child">
                 <div class="step-num">3</div>
                 <div><h3>Settlement</h3><p>Poshn pays 100% to vendor on 3rd day of quality report.</p></div>
             </div>
-            <div class="timeline-step">
+            <div class="timeline-step stagger-child">
                 <div class="step-num">4</div>
                 <div><h3>Final Closure</h3><p>Buyer pays Poshn after agreed payment days from GRN.</p></div>
             </div>
@@ -364,7 +399,7 @@
         <h2 class="slide-title">Associated Partners</h2>
         <div class="content-area" style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
             <p>Trusted by Industry Leaders to manage massive procurement volumes.</p>
-            <div class="table-wrapper">
+            <div class="table-wrapper stagger-child">
                 <table>
                     <thead>
                         <tr>
@@ -402,12 +437,61 @@
         </div>
     </div>
 
-    <!-- SLIDE 7: COMPLIANCES & SCOPE -->
+    <!-- SLIDE 7: WHY CHOOSE US -->
+    <div class="slide-container reveal">
+        <h2 class="slide-title">The Poshn Edge</h2>
+        <div class="tile-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="tile stagger-child">
+                <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+                <div class="text-box">
+                    <h3>3-7 Days TAT</h3>
+                    <p>Rapid onboarding and setup to get your procurement running in under a week.</p>
+                </div>
+            </div>
+            <div class="tile stagger-child">
+                <div class="icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="text-box">
+                    <h3>Zero Training</h3>
+                    <p>User-intuitive interface requires no staff training or operational learning curve.</p>
+                </div>
+            </div>
+            <div class="tile stagger-child">
+                <div class="icon-box"><i class="fa-solid fa-database"></i></div>
+                <div class="text-box">
+                    <h3>Easy Migration</h3>
+                    <p>Seamless transition with no hassle of manual data migration or downtime.</p>
+                </div>
+            </div>
+            <div class="tile stagger-child">
+                <div class="icon-box"><i class="fa-solid fa-calendar-check"></i></div>
+                <div class="text-box">
+                    <h3>365 Day Support</h3>
+                    <p>Uninterrupted payment capability 365 days a year to maintain chain velocity.</p>
+                </div>
+            </div>
+            <div class="tile stagger-child">
+                <div class="icon-box"><i class="fa-solid fa-infinity"></i></div>
+                <div class="text-box">
+                    <h3>E2E Solution</h3>
+                    <p>A unified procurement process solution. No external software linking required.</p>
+                </div>
+            </div>
+            <div class="tile stagger-child">
+                <div class="icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <div class="text-box">
+                    <h3>Invoice Tracking</h3>
+                    <p>Granular invoice-level tracking available for complete audit transparency.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: COMPLIANCES & SCOPE -->
     <div class="slide-container reveal">
         <h2 class="slide-title">Compliances & Scope</h2>
         <div class="centered-content" style="justify-content: center;">
             <div class="comp-container">
-                <div class="comp-box" style="background: var(--white); border: 1px solid var(--accent-muted);">
+                <div class="comp-box stagger-child" style="background: var(--white); border: 1px solid var(--accent-muted);">
                     <h3 class="highlight"><i class="fa-solid fa-handshake"></i> Governance</h3>
                     <div class="comp-list">
                         <div class="comp-item"><i class="fa-solid fa-file-signature"></i> <span>Master Service Agreements</span></div>
@@ -416,7 +500,7 @@
                         <div class="comp-item"><i class="fa-solid fa-clock-rotate-left"></i> <span>Poshn pays delay charges if Poshn delays.</span></div>
                     </div>
                 </div>
-                <div class="comp-box dark" style="background: var(--text-dark);">
+                <div class="comp-box dark stagger-child" style="background: var(--text-dark);">
                     <h3 style="color: var(--accent-tan);"><i class="fa-solid fa-ban"></i> Exclusions</h3>
                     <div class="comp-list">
                         <div class="comp-item"><i class="fa-solid fa-circle-xmark"></i> <span><strong>Quality Guarantee:</strong> Responsibility of Buyer.</span></div>
@@ -428,12 +512,12 @@
         </div>
     </div>
 
-    <!-- SLIDE 8: COMMERCIAL PROPOSAL -->
+    <!-- SLIDE 9: COMMERCIAL PROPOSAL -->
     <div class="slide-container reveal">
         <h2 class="slide-title">Commercial Proposal</h2>
         <div class="commercial-grid">
             <!-- Tier A -->
-            <div class="tier-card">
+            <div class="tier-card stagger-child">
                 <h3>Only Tech</h3>
                 <div class="tier-rate">0.1%</div>
                 <div class="tier-min">Min ₹50K / Month</div>
@@ -446,7 +530,7 @@
                 </ul>
             </div>
             <!-- Tier B -->
-            <div class="tier-card">
+            <div class="tier-card stagger-child">
                 <h3>Tech + KAM</h3>
                 <div class="tier-rate">0.2%</div>
                 <div class="tier-min">Min ₹1 Lakh / Month</div>
@@ -459,7 +543,7 @@
                 <div class="tcs-note">0.1% TCS Applicable</div>
             </div>
             <!-- Tier C -->
-            <div class="tier-card featured">
+            <div class="tier-card featured stagger-child">
                 <h3>The Full Engine</h3>
                 <div class="tier-rate">0.06%<span style="font-size: 0.5em;"> - 0.08%</span></div>
                 <div class="tier-min" style="color: #fff; opacity: 0.8;">Capital ROI / Day</div>
@@ -478,7 +562,7 @@
         </div>
     </div>
 
-    <!-- SLIDE 9: THANK YOU -->
+    <!-- SLIDE 10: THANK YOU -->
     <div class="slide-container reveal">
         <div class="centered-content">
             <h1 style="margin-bottom: 20px;">Thank <span class="highlight">You</span></h1>
